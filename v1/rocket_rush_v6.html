@@ -1,0 +1,1715 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROCKET RUSH — Hangar Edition</title>
+<style>
+/* ═══════════════════════════════════════════
+   ТЕМЫ
+═══════════════════════════════════════════ */
+:root{
+  --bg:#070b17;--panel:#0f1628;--panel2:#172040;--line:#1f2d50;
+  --txt:#e8eeff;--muted:#6a7ba8;--gold:#ffd45a;--accent:#8b6fff;
+  --green:#3de8a0;--silver:#b8c8e8;
+  --bg-grad:radial-gradient(ellipse at 50% -10%,#1e2456 0%,var(--bg) 65%);
+  --header-bg:#06091488;--nav-active-bg:linear-gradient(120deg,#2a1f5555,#172040);
+}
+/* Неон */
+body[data-theme="neon"]{
+  --bg:#04101a;--panel:#091c2d;--panel2:#0e2a40;--line:#0e3050;
+  --accent:#00e5ff;--gold:#a0ffef;--muted:#4a7a8a;
+  --bg-grad:radial-gradient(ellipse at 50% -10%,#003344 0%,var(--bg) 65%);
+}
+/* Закат */
+body[data-theme="sunset"]{
+  --bg:#160d1e;--panel:#261328;--panel2:#3a1c38;--line:#4a2244;
+  --accent:#ff6eb0;--gold:#ffb86b;--muted:#8a4a7a;
+  --bg-grad:radial-gradient(ellipse at 50% -10%,#4a1030 0%,var(--bg) 65%);
+}
+/* Изумруд */
+body[data-theme="forest"]{
+  --bg:#07161a;--panel:#0e2422;--panel2:#143830;--line:#1a4030;
+  --accent:#3de8a0;--gold:#c8e055;--muted:#3a7060;
+  --bg-grad:radial-gradient(ellipse at 50% -10%,#0a3028 0%,var(--bg) 65%);
+}
+/* Лёд */
+body[data-theme="ice"]{
+  --bg:#06121e;--panel:#0d2238;--panel2:#123050;--line:#1a3860;
+  --accent:#62caff;--gold:#a8f0ff;--muted:#3a6080;
+  --bg-grad:radial-gradient(ellipse at 50% -10%,#0a2244 0%,var(--bg) 65%);
+}
+/* Бездна */
+body[data-theme="void"]{
+  --bg:#0d0718;--panel:#160e28;--panel2:#24184a;--line:#2e1e5a;
+  --accent:#c060ff;--gold:#e8aaff;--muted:#6a3a90;
+  --bg-grad:radial-gradient(ellipse at 50% -10%,#2a0a50 0%,var(--bg) 65%);
+}
+/* Золото */
+body[data-theme="gold"]{
+  --bg:#14100a;--panel:#241c0e;--panel2:#382c16;--line:#4a3818;
+  --accent:#ffa020;--gold:#ffe070;--muted:#806020;
+  --bg-grad:radial-gradient(ellipse at 50% -10%,#3a2808 0%,var(--bg) 65%);
+}
+/* Кровь */
+body[data-theme="blood"]{
+  --bg:#120608;--panel:#200a0e;--panel2:#30101a;--line:#481420;
+  --accent:#ff3050;--gold:#ff8070;--muted:#802030;
+  --bg-grad:radial-gradient(ellipse at 50% -10%,#380810 0%,var(--bg) 65%);
+}
+/* Монохром */
+body[data-theme="mono"]{
+  --bg:#0a0a0a;--panel:#141414;--panel2:#1e1e1e;--line:#2a2a2a;
+  --accent:#e0e0e0;--gold:#ffffff;--muted:#606060;
+  --bg-grad:radial-gradient(ellipse at 50% -10%,#1e1e1e 0%,var(--bg) 65%);
+}
+
+/* ═══════════════════════════════════════════
+   БАЗА
+═══════════════════════════════════════════ */
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:var(--bg-grad);background-attachment:fixed;color:var(--txt);font-family:Inter,system-ui,Segoe UI,sans-serif;transition:background .4s,color .2s}
+
+/* ═══════════════════════════════════════════
+   ШАПКА
+═══════════════════════════════════════════ */
+header{
+  height:66px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(14px,4vw,48px);
+  border-bottom:1px solid #ffffff0e;
+  background:var(--header-bg);
+  backdrop-filter:blur(20px);
+  position:sticky;top:0;z-index:50;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;letter-spacing:1.5px}
+.logo{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent),#000 40%));
+  display:grid;place-items:center;font-size:20px;
+  box-shadow:0 0 22px color-mix(in srgb,var(--accent),transparent 55%);
+  transition:box-shadow .3s;
+}
+.logo:hover{box-shadow:0 0 36px color-mix(in srgb,var(--accent),transparent 30%)}
+.top-right{display:flex;align-items:center;gap:9px}
+.balance-pill{
+  display:flex;align-items:center;gap:6px;
+  padding:7px 14px;border:1px solid var(--line);
+  border-radius:40px;background:var(--panel);
+  color:var(--gold);font-weight:900;font-size:13px;
+  box-shadow:0 0 14px color-mix(in srgb,var(--gold),transparent 88%);
+}
+.avatar-mini{
+  width:36px;height:36px;border-radius:50%;object-fit:cover;
+  background:var(--panel2);border:2px solid var(--line);
+  display:grid;place-items:center;cursor:pointer;font-size:18px;
+  transition:border-color .2s;
+}
+.avatar-mini:hover{border-color:var(--accent)}
+
+/* ═══════════════════════════════════════════
+   НАВ
+═══════════════════════════════════════════ */
+nav{
+  display:flex;gap:6px;max-width:1480px;margin:14px auto 0;
+  padding:0 clamp(12px,3vw,34px);
+}
+nav button{
+  flex:1;background:var(--panel);border:1px solid var(--line);
+  color:var(--muted);padding:11px 8px;border-radius:11px;
+  font-weight:800;font-size:13px;cursor:pointer;
+  transition:all .18s;letter-spacing:.3px;
+}
+nav button:hover{color:var(--txt);border-color:color-mix(in srgb,var(--accent),transparent 60%)}
+nav button.active{
+  background:var(--nav-active-bg);color:var(--txt);
+  border-color:var(--accent);
+  box-shadow:0 0 20px color-mix(in srgb,var(--accent),transparent 82%);
+}
+
+/* ═══════════════════════════════════════════
+   КОМПОНОВКА
+═══════════════════════════════════════════ */
+main{max-width:1480px;margin:auto;padding:16px clamp(12px,3vw,34px) 48px}
+.page{display:none}.page.active{display:block}
+.panel{
+  background:linear-gradient(160deg,var(--panel),color-mix(in srgb,var(--panel),#000 20%));
+  border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 12px 40px #00000040;
+  transition:border-color .3s;
+}
+.panel:hover{border-color:color-mix(in srgb,var(--line),var(--accent) 20%)}
+.muted{color:var(--muted)}
+.eyebrow{font-size:10px;font-weight:900;letter-spacing:1.8px;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+.btn{
+  border:1px solid var(--line);background:var(--panel2);color:var(--txt);
+  padding:9px 13px;border-radius:10px;font-weight:800;cursor:pointer;
+  transition:all .15s;font-size:13px;
+}
+.btn:hover{border-color:color-mix(in srgb,var(--accent),transparent 50%);color:var(--txt)}
+.btn.primary{
+  background:linear-gradient(100deg,var(--gold),color-mix(in srgb,var(--gold),#ff6000 40%));
+  color:#1a0e00;border:0;font-weight:900;
+  box-shadow:0 4px 20px color-mix(in srgb,var(--gold),transparent 70%);
+}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* ═══════════════════════════════════════════
+   ГЛАВНАЯ — АНГАР
+═══════════════════════════════════════════ */
+.homegrid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(240px,.75fr);gap:16px}
+.hangar{
+  min-height:580px;position:relative;overflow:hidden;padding:24px;
+  background:
+    radial-gradient(ellipse at 50% 70%,color-mix(in srgb,var(--accent),transparent 75%),transparent 55%),
+    linear-gradient(180deg,color-mix(in srgb,var(--panel),#000 10%),#050810);
+}
+#homeCanvas{position:absolute;inset:0;width:100%;height:100%}
+.hangar-content{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  min-height:520px;justify-content:center;gap:6px;pointer-events:none;
+}
+.hangar-content>*{pointer-events:auto}
+
+/* Флайт-сцена */
+.flight-stage{
+  position:relative;width:min(100%,660px);height:270px;overflow:hidden;
+  border:1px solid #ffffff14;border-radius:14px;
+  background:linear-gradient(180deg,#080f2288,#06091888);
+  margin:10px 0 4px;
+  box-shadow:inset 0 0 40px #00000060;
+}
+.flight-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.flight-readout{position:absolute;left:16px;top:14px;text-align:left;z-index:2}
+.multiplier{
+  font-size:clamp(28px,5vw,46px);font-weight:900;color:#7ce6ff;
+  text-shadow:0 0 20px #42caff77;font-variant-numeric:tabular-nums;
+  letter-spacing:-1px;transition:color .3s;
+}
+.flight-status{font-size:9px;letter-spacing:1.4px;font-weight:900;color:#7a8aaa;margin-top:2px}
+.flight-stage .rocket-big{
+  position:absolute;left:8%;bottom:8%;
+  font-size:clamp(55px,9vw,85px);
+  filter:drop-shadow(0 0 18px var(--accent));
+  line-height:1;transform:rotate(-18deg);transition:filter .3s;
+}
+.flight-stage.running .rocket-big{animation:rocketPulse .55s ease-in-out infinite alternate}
+@keyframes rocketPulse{
+  from{filter:drop-shadow(0 0 10px var(--accent))}
+  to{filter:drop-shadow(0 0 32px var(--accent)) drop-shadow(0 0 14px #fff)}
+}
+
+.rocket-big-display{
+  font-size:clamp(90px,13vw,140px);
+  filter:drop-shadow(0 0 24px var(--accent));
+  animation:floatRocket 3.2s ease-in-out infinite;
+  line-height:1.3;
+}
+@keyframes floatRocket{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+
+.rocket-name{font-size:22px;font-weight:900;letter-spacing:.5px}
+.rarity-label{font-size:11px;letter-spacing:1.5px;font-weight:900;text-transform:uppercase}
+
+.stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0 4px}
+.stat{
+  background:#ffffff08;border:1px solid #ffffff12;
+  padding:7px 12px;border-radius:9px;font-size:11px;font-weight:700;
+}
+
+/* Настройки ставки */
+.bet-controls{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
+  margin:6px 0;padding:10px 14px;
+  background:#ffffff07;border:1px solid #ffffff10;border-radius:12px;
+  backdrop-filter:blur(4px);
+}
+.bet-controls label{font-size:10px;color:var(--muted);font-weight:900;letter-spacing:.8px;text-transform:uppercase}
+.bc-row{display:flex;align-items:center;gap:7px}
+.bet-controls input[type=number]{
+  width:65px;padding:6px 9px;background:var(--panel);
+  border:1px solid var(--line);border-radius:8px;
+  color:var(--gold);font-weight:900;font-size:13px;
+  -moz-appearance:textfield;transition:border-color .2s;
+}
+.bet-controls input[type=number]:focus{border-color:var(--accent);outline:none}
+.bet-controls input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+.bc-sep{width:1px;height:26px;background:var(--line)}
+.autobet-on{border-color:var(--gold)!important;color:var(--gold)!important;background:color-mix(in srgb,var(--gold),transparent 90%)!important}
+
+/* Ставка */
+.bet-amount-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.bet-amount-row label{font-size:10px;color:var(--muted);font-weight:900;letter-spacing:.8px;text-transform:uppercase}
+.bet-quick{display:flex;gap:4px}
+.bet-quick button{
+  padding:4px 8px;border-radius:6px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--muted);font-size:10px;font-weight:800;cursor:pointer;
+  transition:all .15s;
+}
+.bet-quick button:hover{color:var(--gold);border-color:color-mix(in srgb,var(--gold),transparent 60%)}
+.bet-risk{font-size:9px;font-weight:900;letter-spacing:.5px;padding:3px 7px;border-radius:5px;white-space:nowrap}
+.bet-risk.low{color:#3de8a0;background:#3de8a010;border:1px solid #3de8a030}
+.bet-risk.mid{color:#ffd45a;background:#ffd45a10;border:1px solid #ffd45a30}
+.bet-risk.high{color:#ff7044;background:#ff704410;border:1px solid #ff704430}
+.bet-risk.max{color:#ff3050;background:#ff305015;border:1px solid #ff305040;animation:riskPulse .8s ease-in-out infinite alternate}
+@keyframes riskPulse{from{opacity:.7}to{opacity:1}}
+
+/* Иконки ракет с эффектами */
+.rocket-icon{display:inline-block;position:relative;line-height:1}
+/* Common — без эффекта */
+.rocket-icon.tier-common{}
+/* Uncommon — мягкое свечение */
+.rocket-icon.tier-uncommon{filter:drop-shadow(0 0 5px #40b870aa)}
+/* Silver — мерцающий металл */
+.rocket-icon.tier-silver{filter:drop-shadow(0 0 6px #90b0d8aa);animation:iconSilver 2.5s ease-in-out infinite alternate}
+@keyframes iconSilver{from{filter:drop-shadow(0 0 4px #90b0d8aa)}to{filter:drop-shadow(0 0 12px #c8d8f0cc) brightness(1.15)}}
+/* Gold — золотое сияние */
+.rocket-icon.tier-gold{animation:iconGold 1.8s ease-in-out infinite alternate}
+@keyframes iconGold{from{filter:drop-shadow(0 0 6px #d8980a99)}to{filter:drop-shadow(0 0 18px #ffd45acc) drop-shadow(0 0 6px #ff8800aa) brightness(1.2)}}
+/* Rainbow — переливание */
+.rocket-icon.tier-rainbow{animation:iconRainbow 1.5s linear infinite}
+@keyframes iconRainbow{
+  0%{filter:drop-shadow(0 0 10px #ff4b4bcc)}
+  25%{filter:drop-shadow(0 0 10px #f9f35acc)}
+  50%{filter:drop-shadow(0 0 10px #56caff cc)}
+  75%{filter:drop-shadow(0 0 10px #b36bffcc)}
+  100%{filter:drop-shadow(0 0 10px #ff4b4bcc)}
+}
+/* Cosmic — пульсирующий фиолет */
+.rocket-icon.tier-cosmic{animation:iconCosmic 1.2s ease-in-out infinite alternate}
+@keyframes iconCosmic{from{filter:drop-shadow(0 0 8px #9050e0aa)}to{filter:drop-shadow(0 0 24px #c060ffdd) drop-shadow(0 0 8px #8020ffaa) brightness(1.25)}}
+/* Galactic — вращающееся радужное гало */
+.rocket-icon.tier-galactic{animation:iconGalactic 2s ease-in-out infinite alternate}
+@keyframes iconGalactic{
+  0%{filter:drop-shadow(0 0 12px #f0aaff) drop-shadow(0 0 24px #c090ff88)}
+  50%{filter:drop-shadow(0 0 20px #80c0ff) drop-shadow(0 0 32px #f0aaff88) brightness(1.3)}
+  100%{filter:drop-shadow(0 0 12px #f0aaff) drop-shadow(0 0 24px #c090ff88)}
+}
+/* Quasi — красно-чёрный пульс */
+.rocket-icon.tier-quasi{animation:iconQuasi .9s ease-in-out infinite alternate}
+@keyframes iconQuasi{from{filter:drop-shadow(0 0 8px #cc1030aa)}to{filter:drop-shadow(0 0 22px #ff3050dd) drop-shadow(0 0 8px #880020aa) brightness(1.2)}}
+
+.home-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:4px}
+
+/* Боковая панель */
+.sidebox{padding:18px}
+.sidebox h3{margin:6px 0 14px;font-size:16px}
+.progress{height:6px;background:#ffffff0e;border-radius:20px;overflow:hidden;margin:8px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));width:0;transition:width .4s}
+.mission{padding:10px 0;border-bottom:1px solid #ffffff0e;font-size:13px;line-height:1.5}
+.mission:last-of-type{border:0}
+
+/* ═══════════════════════════════════════════
+   АПГРЕЙДЫ
+═══════════════════════════════════════════ */
+.upgrade-card{
+  padding:18px;position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
+}
+.upgrade-card:hover{transform:translateY(-2px)}
+.upgrade-icon{
+  font-size:38px;width:64px;height:64px;border-radius:14px;
+  display:grid;place-items:center;margin-bottom:12px;
+  background:radial-gradient(circle,color-mix(in srgb,var(--upg-color,var(--accent)),transparent 60%),transparent 72%);
+  border:1px solid color-mix(in srgb,var(--upg-color,var(--accent)),transparent 70%);
+  box-shadow:0 0 18px color-mix(in srgb,var(--upg-color,var(--accent)),transparent 80%);
+}
+.upgrade-card h3{font-size:14px;font-weight:900;margin:0 0 4px}
+.upgrade-card .upg-desc{font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.upg-levels{display:flex;gap:5px;margin-bottom:12px}
+.upg-pip{
+  flex:1;height:7px;border-radius:4px;background:#ffffff0e;
+  border:1px solid #ffffff14;transition:background .3s,box-shadow .3s;
+}
+.upg-pip.filled{
+  background:var(--upg-color,var(--accent));
+  box-shadow:0 0 8px color-mix(in srgb,var(--upg-color,var(--accent)),transparent 50%);
+}
+.upg-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.upg-stat{font-size:10px;color:var(--gold);font-weight:900}
+.upg-maxed{
+  font-size:10px;font-weight:900;letter-spacing:.8px;
+  color:var(--green);border:1px solid color-mix(in srgb,var(--green),transparent 60%);
+  background:color-mix(in srgb,var(--green),transparent 90%);
+  padding:4px 10px;border-radius:6px;
+}
+.upgrade-card.maxed{
+  box-shadow:0 0 24px color-mix(in srgb,var(--green),transparent 80%),inset 0 0 24px color-mix(in srgb,var(--green),transparent 95%);
+}
+.upgrade-card.maxed .upgrade-icon{
+  box-shadow:0 0 24px color-mix(in srgb,var(--green),transparent 60%);
+}
+
+/* ═══════════════════════════════════════════
+   КАРТОЧКИ РАКЕТ
+═══════════════════════════════════════════ */
+.pagehead{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin:6px 0 16px}
+.pagehead h1{font-size:clamp(22px,4vw,34px);font-weight:900;margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.rocket-card{
+  padding:16px;position:relative;overflow:hidden;min-height:230px;
+  transition:transform .2s,box-shadow .2s;cursor:default;
+}
+.rocket-card:hover{transform:translateY(-3px)}
+.rocket-card .art{
+  height:88px;display:grid;place-items:center;font-size:58px;
+  background:radial-gradient(circle,color-mix(in srgb,var(--rarity-color,#6f9fff),transparent 80%),transparent 68%);
+  border-radius:12px;
+}
+.rocket-card h3{margin:10px 0 3px;font-size:14px;font-weight:900}
+.rocket-card p{margin:4px 0 10px;color:var(--muted);font-size:11px;line-height:1.5}
+.cardbottom{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.price{color:var(--gold);font-size:12px;font-weight:900}
+.tag{
+  display:inline-block;padding:4px 8px;border-radius:6px;
+  background:#ffffff0e;font-size:9px;font-weight:900;letter-spacing:.8px;
+}
+.owned-tag{color:var(--green);border:1px solid color-mix(in srgb,var(--green),transparent 70%)}
+.filterbar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.filterbar button{
+  border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  padding:7px 12px;border-radius:9px;cursor:pointer;font-size:11px;font-weight:800;
+  transition:all .15s;
+}
+.filterbar button.active{color:var(--gold);border-color:color-mix(in srgb,var(--gold),transparent 50%);background:color-mix(in srgb,var(--gold),transparent 92%)}
+
+/* ═══════════════════════════════════════════
+   РЕДКОСТИ
+═══════════════════════════════════════════ */
+/* Обычная */
+.tier-common{color:#8aaccc}
+.tag.tier-common{background:#0e1e30;border:1px solid #2a4a70}
+/* Необычная */
+.tier-uncommon{color:#60d890}
+.tag.tier-uncommon{background:#0a2018;border:1px solid #206040}
+/* Серебряная */
+.tier-silver{
+  background:linear-gradient(90deg,#8aa0be,#c8d8f0,#8aa0be,#c8d8f0);
+  background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:silverShimmer 3s linear infinite;
+}
+.tag.tier-silver{
+  background:linear-gradient(110deg,#1a2838,#2a3c54,#1e3048);
+  border:1px solid #3a5878;color:#a8c0dc;animation:none;
+}
+@keyframes silverShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.rocket-card:has(.tag.tier-silver){box-shadow:0 0 20px #4a7aaa22,inset 0 0 20px #2a4a6a0a}
+
+/* Золотая */
+.tier-gold{
+  background:linear-gradient(90deg,#c89020,#ffd45a,#ffea90,#ffd45a,#c89020);
+  background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:goldShimmer 2.5s linear infinite;
+}
+.tag.tier-gold{
+  background:linear-gradient(110deg,#241800,#382800,#2a1c00);
+  border:1px solid #806020;color:#c89030;animation:none;
+}
+@keyframes goldShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.rocket-card:has(.tag.tier-gold){box-shadow:0 0 24px #c8902033,inset 0 0 24px #80500808}
+
+/* Радужная */
+.tier-rainbow{
+  background:linear-gradient(90deg,#ff4b4b,#ffb84b,#f9f35a,#4ee78c,#56caff,#b36bff,#ff4b4b);
+  background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:rainbowFlow 2s linear infinite;
+}
+.tag.tier-rainbow{
+  background:linear-gradient(110deg,#200830,#301040,#280838);
+  border:1px solid #804080;animation:rainbowBorder 2s linear infinite;
+  color:#e080e0;
+}
+@keyframes rainbowFlow{0%{background-position:300% 0}100%{background-position:0% 0}}
+@keyframes rainbowBorder{0%,100%{border-color:#a040a0}33%{border-color:#4080ff}66%{border-color:#40c080}}
+.rocket-card:has(.tag.tier-rainbow){
+  box-shadow:0 0 28px #80408055,inset 0 0 28px #40104018;
+  animation:rainbowCardGlow 2s linear infinite;
+}
+@keyframes rainbowCardGlow{
+  0%{box-shadow:0 0 28px #ff408055,inset 0 0 28px #20081018}
+  33%{box-shadow:0 0 28px #4080ff55,inset 0 0 28px #08102018}
+  66%{box-shadow:0 0 28px #40c08055,inset 0 0 28px #08201018}
+  100%{box-shadow:0 0 28px #ff408055,inset 0 0 28px #20081018}
+}
+
+/* Космическая */
+.tier-cosmic{color:#c4a4ff;text-shadow:0 0 12px #9955ff}
+.tag.tier-cosmic{background:#1a0e30;border:1px solid #6030c0;color:#b090ff}
+.rocket-card:has(.tag.tier-cosmic){box-shadow:0 0 22px #7040d055,inset 0 0 22px #3010500e}
+
+/* Галактическая */
+.tier-galactic{
+  background:linear-gradient(90deg,#f0aaff,#c090ff,#80c0ff,#f0aaff);
+  background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:galacticFlow 3s linear infinite;
+}
+.tag.tier-galactic{
+  background:linear-gradient(110deg,#200830,#380848,#2c0640);
+  border:1px solid #a040c0;color:#d090f0;animation:none;
+}
+@keyframes galacticFlow{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.rocket-card:has(.tag.tier-galactic){
+  box-shadow:0 0 36px #c040ff44,0 0 60px #8030c022,inset 0 0 36px #40108010;
+}
+
+/* Квазиредкая */
+.tier-quasi{
+  color:#fff!important;
+  background:linear-gradient(110deg,#090909,#5b0713,#12070b,#9b1024,#090909);
+  background-size:280% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  animation:quasiFlow 2.4s linear infinite;
+  text-shadow:0 0 10px #ff4060;
+}
+.tag.tier-quasi{
+  background:linear-gradient(110deg,#090909,#5b0713,#12070b,#9b1024)!important;
+  background-size:260% 100%!important;
+  animation:quasiFlow 2.4s linear infinite!important;
+  border:1px solid #ff3148!important;
+  box-shadow:0 0 10px #ff183b88,inset 0 0 8px #ff183b33;
+  color:#fff!important;text-shadow:0 0 8px #ff5268!important;
+}
+@keyframes quasiFlow{
+  0%{background-position:0% 50%;filter:brightness(.85)}
+  50%{background-position:100% 50%;filter:brightness(1.6)}
+  100%{background-position:0% 50%;filter:brightness(.85)}
+}
+.rocket-card:has(.tag.tier-quasi){
+  box-shadow:0 0 24px #ff183b44,inset 0 0 24px #28050b10;
+  animation:quasiCardPulse 2.4s ease-in-out infinite;
+}
+@keyframes quasiCardPulse{
+  0%,100%{box-shadow:0 0 16px #ff183b33,inset 0 0 16px #28050b08}
+  50%{box-shadow:0 0 36px #ff183b66,inset 0 0 36px #28050b18}
+}
+
+/* ═══════════════════════════════════════════
+   ПРОФИЛЬ
+═══════════════════════════════════════════ */
+.profilegrid{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px}
+.profilebox{padding:20px;text-align:center}
+.avatar-large{
+  width:110px;height:110px;border-radius:50%;background:var(--panel2);
+  border:3px solid var(--accent);object-fit:cover;
+  display:grid;place-items:center;font-size:46px;margin:10px auto 14px;overflow:hidden;
+  box-shadow:0 0 20px color-mix(in srgb,var(--accent),transparent 70%);
+}
+.profilebox input[type=text]{
+  width:100%;background:var(--panel);border:1px solid var(--line);
+  border-radius:9px;padding:10px 12px;color:var(--txt);margin:7px 0;
+  transition:border-color .2s;
+}
+.profilebox input[type=text]:focus{border-color:var(--accent);outline:none}
+.profiledetails{padding:20px}
+.showcase{
+  display:flex;align-items:center;gap:16px;
+  background:#ffffff06;border:1px solid var(--line);border-radius:14px;
+  padding:16px;margin:12px 0;
+}
+.showcase .ship{font-size:62px}
+.showcase h3{margin:0 0 4px;font-size:16px}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+
+/* ═══════════════════════════════════════════
+   ДРОп МОДАЛ
+═══════════════════════════════════════════ */
+.dropmodal{
+  position:fixed;inset:0;background:#020510ee;z-index:30;
+  display:none;align-items:center;justify-content:center;
+  padding:18px;backdrop-filter:blur(12px);
+}
+.dropmodal.show{display:flex}
+.dropbox{
+  max-width:490px;width:100%;padding:30px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.dropbox .prize{font-size:100px;animation:floatRocket 2.2s infinite;display:block;margin-bottom:4px}
+.dropbox h2{margin:8px 0 4px;font-size:22px}
+.dropbox p{color:var(--muted);font-size:13px;line-height:1.6}
+.dropbox.galactic{
+  border-color:#d080ff;
+  box-shadow:0 0 60px #c040ff77,0 0 120px #8020cc33;
+}
+.dropbox.galactic::before{
+  content:"";position:absolute;inset:-60%;
+  background:conic-gradient(transparent,#f0b0ff44,transparent,#7050ff55,transparent);
+  animation:spin 4s linear infinite;z-index:-1;
+}
+
+/* ═══════════════════════════════════════════
+   ТОСТ
+═══════════════════════════════════════════ */
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);
+  background:#1a2440;border:1px solid var(--line);padding:11px 18px;
+  border-radius:12px;opacity:0;pointer-events:none;transition:.22s;
+  z-index:60;box-shadow:0 12px 36px #00000080;font-size:13px;font-weight:700;
+  white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ═══════════════════════════════════════════
+   АНИМАЦИИ
+═══════════════════════════════════════════ */
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+body.shake{animation:bodyShake .45s ease-in-out 2}
+@keyframes bodyShake{
+  0%,100%{transform:translate(0)}
+  15%{transform:translate(-8px,3px)}30%{transform:translate(7px,-4px)}
+  45%{transform:translate(-6px,-3px)}60%{transform:translate(8px,4px)}
+  75%{transform:translate(-5px,2px)}
+}
+
+/* ═══════════════════════════════════════════
+   СИНГУЛЯРНОСТЬ
+═══════════════════════════════════════════ */
+#singularityScreen{
+  display:none;position:fixed;inset:0;z-index:1900;overflow:hidden;
+  background:radial-gradient(circle at center,#a00d20 0%,#20040e 20%,#040208 55%,#000 100%);
+  align-items:center;justify-content:center;flex-direction:column;gap:22px;
+}
+#singularityScreen.show{display:flex}
+#singCore{
+  width:min(38vw,220px);height:min(38vw,220px);border-radius:50%;
+  background:radial-gradient(circle,#000 0 24%,#200008 30%,#f0102e 42%,#040208 58%,transparent 70%);
+  box-shadow:0 0 40px #ff1744,0 0 100px #a00020;
+  animation:singPulse 1s ease-in-out infinite alternate;
+  position:relative;z-index:10;
+}
+@keyframes singPulse{
+  from{transform:scale(.68);filter:hue-rotate(-12deg);box-shadow:0 0 28px #ff1744}
+  to{transform:scale(1.42);filter:hue-rotate(18deg);box-shadow:0 0 110px #ff1744}
+}
+.sing-msg{text-align:center;color:#fff;font-weight:900;letter-spacing:2px;font-size:13px;text-shadow:0 0 14px #ff1744;padding:0 20px}
+.sing-fragment{position:fixed;z-index:2000;pointer-events:none;transform-origin:center center;will-change:transform,opacity,filter}
+#singWhiteout{position:fixed;inset:0;z-index:2020;background:#fff;opacity:0;pointer-events:none}
+#singEjectArea{position:fixed;inset:0;z-index:2030;pointer-events:none;overflow:hidden}
+
+/* ═══════════════════════════════════════════
+   ТЕМЫ — КНОПКИ
+═══════════════════════════════════════════ */
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:12px}
+.theme-btn{
+  display:flex;align-items:center;gap:10px;padding:12px 14px;
+  border:1px solid var(--line);border-radius:12px;background:var(--panel2);
+  cursor:pointer;transition:all .2s;font-size:13px;font-weight:800;color:var(--txt);
+}
+.theme-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.theme-btn.active{border-color:var(--accent);box-shadow:0 0 16px color-mix(in srgb,var(--accent),transparent 75%)}
+.theme-btn .dot{
+  width:28px;height:28px;border-radius:8px;flex-shrink:0;
+}
+.theme-btn .lock{margin-left:auto;font-size:11px;color:var(--muted)}
+
+/* ═══════════════════════════════════════════
+   АДМИН
+═══════════════════════════════════════════ */
+#adminBtn{border:1px solid #9060cc;color:#c0a0e8;background:#180e28;border-radius:9px;padding:7px 11px;font-weight:900;font-size:12px;cursor:pointer}
+#adminPanel{display:none;position:fixed;inset:0;z-index:1000;background:#04020eee;align-items:center;justify-content:center;padding:20px}
+#adminPanel.show{display:flex}
+.admin-card{width:min(440px,100%);padding:22px;border:1px solid #9060cc;background:#100820;border-radius:16px;box-shadow:0 0 44px #7040aa44}
+.admin-card input,.admin-card select{width:100%;padding:10px;margin:7px 0;background:#060410;color:white;border:1px solid #4a3060;border-radius:8px}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#avatarFile{display:none}
+
+/* ═══════════════════════════════════════════
+   МЕДИА
+═══════════════════════════════════════════ */
+@media(max-width:860px){.homegrid{grid-template-columns:1fr}.profilegrid{grid-template-columns:1fr}.hangar{min-height:480px}.hangar-content{min-height:430px}}
+@media(max-width:560px){
+  header{height:58px}.brand{font-size:13px}
+  nav{gap:5px;margin-top:10px}nav button{font-size:10px;padding:9px 3px}
+  main{padding-top:11px}
+  .hangar{min-height:420px;padding:12px}.hangar-content{min-height:390px}
+  .pagehead{align-items:flex-start;flex-direction:column}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .rocket-card{padding:11px;min-height:210px}.rocket-card .art{height:72px;font-size:46px}
+  .showcase{gap:10px}.showcase .ship{font-size:46px}
+  .theme-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body data-theme="space">
+
+<header>
+  <div class="brand">
+    <div class="logo">🚀</div>
+    <span>ROCKET <span style="color:var(--gold)">RUSH</span></span>
+  </div>
+  <div class="top-right">
+    <button id="soundBtn" class="btn" aria-label="Переключить звук">🔊 ЗВУК ВКЛ</button>
+    <button id="adminBtn">⚙ ADMIN</button>
+    <div class="balance-pill">🪙 <span id="balance">2 500</span> XP</div>
+    <img id="miniAvatar" class="avatar-mini" alt="Аватар" src="" style="display:none">
+    <button class="avatar-mini" id="avatarFallback">👤</button>
+  </div>
+</header>
+
+<nav>
+  <button class="active" data-page="home">🚀 Главная</button>
+  <button data-page="upgrades">⚙️ Апгрейды</button>
+  <button data-page="shop">🛒 Магазин</button>
+  <button data-page="collection">🎒 Коллекция</button>
+  <button data-page="profile">👤 Аккаунт</button>
+</nav>
+
+<main>
+<!-- ГЛАВНАЯ -->
+<section class="page active" id="page-home">
+  <div class="homegrid">
+    <div class="panel hangar">
+      <canvas id="homeCanvas"></canvas>
+      <div class="hangar-content">
+        <div class="eyebrow">ТВОЙ АНГАР · ГОТОВ К ВЗЛЁТУ</div>
+        <div class="flight-stage" id="flightStage">
+          <canvas id="flightCanvas"></canvas>
+          <div class="flight-readout">
+            <div class="multiplier" id="flightMultiplier">1.00x</div>
+            <div class="flight-status" id="flightStatus">РАКЕТА ГОТОВА К СТАРТУ</div>
+          </div>
+          <div class="rocket-big" id="homeRocket">🚀</div>
+        </div>
+        <div class="rocket-name" id="homeRocketName">Nova Scout</div>
+        <div class="rarity-label tier-common" id="homeRarity">ОБЫЧНАЯ РЕДКОСТЬ</div>
+        <div id="quasiSig" style="font-size:11px;color:#ff4060;display:none;font-style:italic"></div>
+        <div class="stats">
+          <div class="stat">⚡ Скорость <b id="speedStat">+0%</b></div>
+          <div class="stat">🛡️ Щит <b id="shieldStat">+0%</b></div>
+          <div class="stat">✨ Удача <b id="luckStat">+0%</b></div>
+          <div class="stat">💰 Деньги <b id="moneyStat">+5%</b></div>
+          <div class="stat" id="upgradeBonusStat" style="cursor:pointer" title="Перейти к апгрейдам" data-goto="upgrades">⚙️ Полёт <b id="upgradeBonusVal">+0%</b></div>
+        </div>
+        <div class="bet-controls">
+          <div class="bet-amount-row" style="width:100%;justify-content:center;border-bottom:1px solid #ffffff0e;padding-bottom:8px;margin-bottom:4px">
+            <label>Ставка</label>
+            <input type="number" id="betAmount" min="10" max="99999" step="10" value="100" style="width:80px;padding:6px 9px;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--gold);font-weight:900;font-size:13px;-moz-appearance:textfield">
+            <span style="font-size:11px;color:var(--muted)">XP</span>
+            <div class="bet-quick">
+              <button onclick="setBet(50)">50</button>
+              <button onclick="setBet(100)">100</button>
+              <button onclick="setBet(500)">500</button>
+              <button onclick="setBet(1000)">1K</button>
+              <button onclick="setBet('max')">MAX</button>
+            </div>
+            <span class="bet-risk low" id="betRiskLabel">НИЗКИЙ РИСК</span>
+          </div>
+          <div class="bc-row"><label>Автостоп</label><input type="number" id="betMulti" min="1.1" max="1000" step="0.1" value="2.0" style="width:65px;padding:6px 9px;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--gold);font-weight:900;font-size:13px;-moz-appearance:textfield"><span style="font-size:11px;color:var(--muted)">x</span><button class="btn" id="autoStopBtn">OFF</button></div>
+          <div class="bc-sep"></div>
+          <div class="bc-row"><button class="btn" id="manualStopBtn" disabled>⏹ СТОП</button></div>
+        </div>
+        <div class="home-actions">
+          <button class="btn primary" id="flyBtn">🚀 ЗАПУСТИТЬ РАКЕТУ</button>
+          <button class="btn" data-goto="collection">Выбрать ракету</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="panel sidebox">
+      <div class="eyebrow">ПИЛОТСКИЙ ЖУРНАЛ</div>
+      <h3 id="welcome">Привет, пилот!</h3>
+      <div class="mission">🎯 Заверши 3 полёта <b id="flightProgress">0/3</b>
+        <div class="progress"><span id="flightBar"></span></div>
+      </div>
+      <div class="mission">🎁 Награда за задание: <b>+150 XP</b></div>
+      <div class="mission">📦 За полёты открываются бесплатные дропы ракет.</div>
+      <div class="mission">🌌 Тема: <b id="themeName">Глубокий космос</b></div>
+      <button class="btn" style="width:100%;margin-top:14px" data-goto="profile">Открыть профиль</button>
+    </aside>
+  </div>
+</section>
+
+<!-- АПГРЕЙДЫ -->
+<section class="page" id="page-upgrades">
+  <div class="pagehead">
+    <div>
+      <div class="eyebrow">ЦЕНТР МОДИФИКАЦИЙ</div>
+      <h1>Улучшения полёта</h1>
+      <div class="muted" style="font-size:13px">Прокачай ракету — увеличь длительность полёта</div>
+    </div>
+    <div class="balance-pill">🪙 <span id="upgradesBalance">2 500</span> XP</div>
+  </div>
+
+  <!-- Индикатор итогового бонуса -->
+  <div class="panel" style="padding:16px 20px;margin-bottom:16px;display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+    <div>
+      <div class="eyebrow">Итоговый бонус к полёту</div>
+      <div style="font-size:28px;font-weight:900;color:var(--gold)" id="totalUpgradeBonus">+0%</div>
+    </div>
+    <div style="flex:1;min-width:160px">
+      <div style="font-size:11px;color:var(--muted);margin-bottom:6px">Прогресс прокачки</div>
+      <div class="progress"><span id="upgradeProgressBar"></span></div>
+      <div style="font-size:10px;color:var(--muted);margin-top:4px" id="upgradeProgressLabel">0 / 5 апгрейдов</div>
+    </div>
+    <div style="font-size:28px" id="upgradeTierIcon">🔧</div>
+  </div>
+
+  <div class="grid" id="upgradesGrid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))"></div>
+</section>
+
+<!-- МАГАЗИН -->
+<section class="page" id="page-shop">
+  <div class="pagehead">
+    <div>
+      <div class="eyebrow">HANGAR MARKET</div>
+      <h1>Магазин ракет</h1>
+      <div class="muted" style="font-size:13px">Эксклюзивные модели с постоянными баффами</div>
+    </div>
+    <div class="balance-pill">🪙 <span id="shopBalance">2 500</span> XP</div>
+  </div>
+  <div class="grid" id="paidGrid"></div>
+
+  <div class="panel" style="padding:20px;margin-top:16px">
+    <div class="eyebrow">ТЕМЫ АНГАРА</div>
+    <h3 style="margin:8px 0 4px;font-size:16px">Настройка вселенной</h3>
+    <p class="muted" style="font-size:12px;margin-bottom:4px">Секретные темы открываются за рекорды полётов.</p>
+    <div class="theme-grid" id="themeButtons"></div>
+  </div>
+</section>
+
+<!-- КОЛЛЕКЦИЯ -->
+<section class="page" id="page-collection">
+  <div class="pagehead">
+    <div>
+      <div class="eyebrow">ПИЛОТСКАЯ КОЛЛЕКЦИЯ</div>
+      <h1>Мои ракеты</h1>
+      <div class="muted" id="collectionCount" style="font-size:13px">Открыто 1 из 17</div>
+    </div>
+    <button class="btn" id="dropBtn">🎁 Получить дроп</button>
+  </div>
+  <div class="filterbar" id="filters">
+    <button class="active" data-filter="all">Все</button>
+    <button data-filter="owned">Открытые</button>
+    <button data-filter="locked">Не открыты</button>
+  </div>
+  <div class="grid" id="collectionGrid"></div>
+
+</section>
+
+<!-- ПРОФИЛЬ -->
+<section class="page" id="page-profile">
+  <div class="pagehead">
+    <div>
+      <div class="eyebrow">LOCAL PILOT ID</div>
+      <h1>Локальный аккаунт</h1>
+      <div class="muted" style="font-size:13px">Профиль хранится только в этом браузере</div>
+    </div>
+  </div>
+  <div class="profilegrid">
+    <div class="panel profilebox">
+      <div class="eyebrow">АВАТАР ПИЛОТА</div>
+      <div id="avatarLarge" class="avatar-large">👤</div>
+      <label class="btn" for="avatarFile" style="display:inline-block;margin-bottom:8px">📷 Выбрать фото</label>
+      <input id="avatarFile" type="file" accept="image/*">
+      <input id="pilotName" type="text" maxlength="20" placeholder="Имя пилота">
+      <button class="btn primary" id="saveProfile" style="width:100%">Сохранить</button>
+      <div class="muted" style="font-size:10px;margin-top:10px">Фото не загружается в интернет</div>
+    </div>
+    <div class="panel profiledetails">
+      <div class="eyebrow">ПУБЛИЧНАЯ ВИТРИНА</div>
+      <h2 id="showcaseName" style="margin:7px 0 10px">Пилот</h2>
+      <div class="showcase">
+        <div class="ship" id="showcaseRocket">🚀</div>
+        <div>
+          <h3 id="showcaseRocketName">Nova Scout</h3>
+          <div class="rarity-label" id="showcaseRarity" style="margin-top:4px">ОБЫЧНАЯ</div>
+          <div class="muted" style="font-size:11px;margin-top:5px">Любимая ракета пилота</div>
+          <div id="profileQuasiSignature" style="display:none;color:#ff6078;font-size:12px;font-style:italic;margin-top:7px;overflow-wrap:anywhere"></div>
+        </div>
+      </div>
+      <div class="stats" style="justify-content:flex-start">
+        <div class="stat">🚀 Полётов: <b id="profileFlights">0</b></div>
+        <div class="stat">🏆 Рекорд: <b id="profileRecord">1.00x</b></div>
+        <div class="stat">🎒 Ракет: <b id="profileOwned">1/17</b></div>
+      </div>
+      <h3 style="margin:16px 0 10px">Витрина коллекции</h3>
+      <div class="grid" id="showcaseGrid"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ДРОп -->
+<div class="dropmodal" id="dropModal">
+  <div class="panel dropbox" id="dropBox">
+    <div class="eyebrow">НАЙДЕНА НОВАЯ РАКЕТА</div>
+    <span class="prize" id="dropEmoji">🚀</span>
+    <div class="rarity-label" id="dropRarity" style="margin:4px 0 2px">РЕДКОСТЬ</div>
+    <h2 id="dropName">Rocket</h2>
+    <p id="dropDesc" style="margin:8px 0 16px">Описание</p>
+    <button class="btn primary" id="closeDrop">Забрать в ангар</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- АДМИН -->
+<div id="adminPanel">
+  <div class="admin-card">
+    <h2 style="margin:0 0 6px">⚙ Администратор</h2>
+    <p class="muted" style="font-size:12px;margin-bottom:14px">Локальная панель тестовой игры</p>
+    <div id="adminLogin">
+      <input id="adminPass" type="password" placeholder="Пароль">
+      <button class="btn primary" id="adminEnter" style="width:100%;margin-top:4px">Войти</button>
+    </div>
+    <div id="adminTools" style="display:none">
+      <p style="margin-bottom:8px">Баланс: <b id="adminBalance"></b> XP</p>
+      <input id="adminXp" type="number" min="0" placeholder="XP добавить">
+      <button class="btn primary" id="adminAddXp" style="width:100%;margin-top:4px">💰 Начислить XP</button>
+
+      <div style="height:1px;background:#ffffff14;margin:14px 0"></div>
+      <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px">🚀 Выдать ракету игроку</label>
+      <select id="adminGiveRocket" style="width:100%;padding:9px;margin:0 0 7px;background:#060410;color:white;border:1px solid #4a3060;border-radius:8px;font-size:12px"></select>
+      <button class="btn primary" id="adminGiveRocketBtn" style="width:100%">🎁 Выдать ракету</button>
+
+      <div style="height:1px;background:#ffffff14;margin:14px 0"></div>
+      <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px">Тест анимации</label>
+      <select id="adminAnim">
+        <option value="common">Обычная</option>
+        <option value="uncommon">Необычная</option>
+        <option value="silver">Серебряная</option>
+        <option value="gold">Золотая</option>
+        <option value="rainbow">Радужная</option>
+        <option value="cosmic">Космическая</option>
+        <option value="galactic">Галактическая</option>
+        <option value="quasi">Квазиредкая / сингулярность</option>
+      </select>
+      <button class="btn primary" id="adminPlayAnim" style="margin-top:8px;width:100%">▶ Проиграть</button>
+      <div class="admin-actions">
+        <button class="btn" id="adminUnlock">Все ракеты</button>
+        <button class="btn" id="adminClose">Закрыть</button>
+      </div>
+    </div>
+    <button class="btn" id="adminDismiss" style="margin-top:10px;width:100%">Выход</button>
+  </div>
+</div>
+
+<!-- СИНГУЛЯРНОСТЬ -->
+<div id="singularityScreen">
+  <div id="singCore"></div>
+  <div class="sing-msg" id="singularityMessage">СИНГУЛЯРНОСТЬ ПОГЛОЩАЕТ СИМУЛЯЦИЮ…</div>
+</div>
+<div id="singWhiteout"></div>
+<div id="singEjectArea"></div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+
+// Небольшие синтезированные звуковые эффекты без внешних файлов.
+let audioCtx=null;
+function playSound(kind='click'){
+  if(state.soundOn===false)return;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    audioCtx=audioCtx||new AC();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    const patterns={
+      click:[[520,.045,'sine']],buy:[[440,.08,'triangle'],[660,.11,'triangle'],[880,.16,'sine']],
+      launch:[[180,.12,'sawtooth'],[260,.16,'sawtooth'],[420,.22,'triangle']],
+      win:[[523,.12,'sine'],[659,.12,'sine'],[784,.18,'sine'],[1047,.25,'sine']],
+      crash:[[260,.18,'sawtooth'],[180,.22,'sawtooth'],[90,.35,'triangle']],
+      drop:[[440,.12,'sine'],[660,.12,'sine'],[880,.22,'triangle']],
+      rare:[[330,.14,'sine'],[494,.14,'sine'],[740,.2,'triangle'],[988,.32,'sine']],
+      singularity:[[110,.3,'sawtooth'],[82,.38,'sawtooth'],[55,.55,'sine']]
+    };
+    (patterns[kind]||patterns.click).forEach(([freq,dur,type],i)=>{
+      const start=audioCtx.currentTime+i*.105,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+      osc.type=type;osc.frequency.setValueAtTime(freq,start);
+      if(kind==='singularity')osc.frequency.exponentialRampToValueAtTime(Math.max(28,freq*.42),start+dur);
+      gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.11,start+.018);
+      gain.gain.exponentialRampToValueAtTime(.0001,start+dur);
+      osc.connect(gain);gain.connect(audioCtx.destination);osc.start(start);osc.stop(start+dur+.02);
+    });
+  }catch(e){}
+}
+
+// ════════════════════════════════════════
+// ДАННЫЕ РАКЕТ (убраны rare/epic, добавлены silver)
+// ════════════════════════════════════════
+const rockets=[
+  {id:'nova',       name:'Nova Scout',     emoji:'🚀', rarity:'Обычная',       tier:'common',   buff:{speed:0,shield:0,luck:0},  desc:'Надёжная стартовая ракета пилота.'},
+  {id:'aurora',     name:'Aurora Skipper', emoji:'🛸', rarity:'Обычная',       tier:'common',   buff:{speed:3,shield:2,luck:1},  desc:'Тихий полёт сквозь полярное сияние.'},
+  {id:'comet',      name:'Comet Dash',     emoji:'☄️', rarity:'Необычная',     tier:'uncommon', buff:{speed:5,shield:0,luck:2},  desc:'Кометный разгон с лёгким следом.'},
+  {id:'bee',        name:'Solar Bee',      emoji:'🐝', rarity:'Необычная',     tier:'uncommon', buff:{speed:2,shield:1,luck:5},  desc:'Маленькая, быстрая и удачливая.'},
+  {id:'rocketpop',  name:'Rocket Pop',     emoji:'🎆', rarity:'Необычная',     tier:'uncommon', buff:{speed:3,shield:2,luck:3},  desc:'Праздничные ускорители.'},
+  {id:'pioneer',    name:'Pioneer X',      emoji:'🛰️', rarity:'Необычная',     tier:'uncommon', buff:{speed:2,shield:4,luck:1},  desc:'Исследователь дальних орбит.'},
+  {id:'sterling',   name:'Sterling One',   emoji:'🌫️', rarity:'Серебряная',    tier:'silver',   buff:{speed:6,shield:5,luck:4},  desc:'Серебряный корпус с зеркальным напылением.'},
+  {id:'moonwing',   name:'Moon Wing',      emoji:'🌙', rarity:'Серебряная',    tier:'silver',   buff:{speed:7,shield:6,luck:3},  desc:'Крылья лунного сплава отражают звёзды.'},
+  {id:'phantom',    name:'Phantom-7',      emoji:'👻', rarity:'Серебряная',    tier:'silver',   buff:{speed:8,shield:4,luck:6},  desc:'Почти невидима на радарах.'},
+  {id:'golden',     name:'Aurum Prime',    emoji:'👑', rarity:'Золотая',       tier:'gold',     buff:{speed:12,shield:9,luck:9},  desc:'Золотой корпус, редчайшая отделка.'},
+  {id:'solfire',    name:'Sol Fire',       emoji:'☀️', rarity:'Золотая',       tier:'gold',     buff:{speed:11,shield:8,luck:10}, desc:'Пламя солнечного ядра в корпусе.'},
+  {id:'rainbow',    name:'Prism Rider',    emoji:'🌈', rarity:'Радужная',      tier:'rainbow',  buff:{speed:11,shield:11,luck:13},desc:'Переливается всеми цветами спектра.'},
+  {id:'rainmaker',  name:'Rainbow Comet',  emoji:'🌠', rarity:'Радужная',      tier:'rainbow',  buff:{speed:14,shield:8,luck:14}, desc:'Радужный след виден со всей орбиты.'},
+  {id:'cosmic',     name:'Cosmic Warden',  emoji:'🌌', rarity:'Космическая',   tier:'cosmic',   buff:{speed:16,shield:13,luck:11},desc:'Миниатюрная звёздная пыль внутри корпуса.'},
+  {id:'singularity',name:'Singularity',    emoji:'🕳️', rarity:'Космическая',   tier:'cosmic',   buff:{speed:18,shield:19,luck:9}, desc:'Маленькая сингулярность в энергоядре.'},
+  {id:'galaxy',     name:'Galaxy Emperor', emoji:'🌠', rarity:'Галактическая', tier:'galactic', buff:{speed:21,shield:16,luck:16},desc:'Легенда галактики — пространство искривляется.'},
+  {id:'bloodmoon',  name:'Bloodmoon X',    emoji:'🌑', rarity:'Квазиредкая',   tier:'quasi',    buff:{speed:19,shield:12,luck:18},desc:'Красно-чёрная ракета, сияющая тёмной энергией.'},
+];
+// Денежный бонус применяется к выплате за успешный полёт.
+const moneyBuffByTier={common:5,uncommon:15,silver:40,gold:100,rainbow:250,cosmic:600,galactic:1200,quasi:2000};
+rockets.forEach(r=>r.moneyBuff=moneyBuffByTier[r.tier]||0);
+const paidIds=rockets.filter(r=>r.id!=='nova').map(r=>r.id);
+const prices={
+  aurora:1200,comet:2500,bee:2800,rocketpop:3200,pioneer:3500,
+  sterling:8000,moonwing:9500,phantom:12000,
+  golden:18000,solfire:22000,rainbow:32000,rainmaker:40000,
+  cosmic:55000,singularity:70000,galaxy:150000,bloodmoon:500000
+};
+const themes=[
+  {id:'space', label:'Глубокий космос', emoji:'🌌', dot:'linear-gradient(135deg,#1e2456,#070b17)', req:0},
+  {id:'neon',  label:'Неон',            emoji:'💠', dot:'linear-gradient(135deg,#003344,#04101a)', req:0},
+  {id:'sunset',label:'Закат',           emoji:'🌇', dot:'linear-gradient(135deg,#4a1030,#160d1e)', req:0},
+  {id:'forest',label:'Изумруд',         emoji:'🌿', dot:'linear-gradient(135deg,#0a3028,#07161a)', req:0},
+  {id:'ice',   label:'Лёд',             emoji:'❄️', dot:'linear-gradient(135deg,#0a2244,#06121e)', req:0},
+  {id:'void',  label:'Бездна',          emoji:'🔮', dot:'linear-gradient(135deg,#2a0a50,#0d0718)', req:10},
+  {id:'gold',  label:'Золото',          emoji:'👑', dot:'linear-gradient(135deg,#3a2808,#14100a)', req:25},
+  {id:'blood', label:'Кровь',           emoji:'🩸', dot:'linear-gradient(135deg,#380810,#120608)', req:50},
+  {id:'mono',  label:'Монохром',        emoji:'⬛', dot:'linear-gradient(135deg,#1e1e1e,#0a0a0a)', req:0},
+];
+
+let state={
+  balance:2500,owned:['nova'],selected:'nova',name:'Пилот',
+  avatar:'',theme:'space',flights:0,record:1,
+  dropReady:false,completed:false,quasiSignature:'',soundOn:true,
+  upgrades:{}  // {upgradeId: level}
+};
+try{const s=JSON.parse(localStorage.getItem('rocketRushV4')||'null');if(s)state={...state,...s};delete state.ownedPlanets}catch(e){}
+
+const owned=()=>new Set(state.owned);
+function save(){try{localStorage.setItem('rocketRushV4',JSON.stringify(state))}catch(e){toast('Память заполнена')}}
+function fmt(n){return Math.floor(n).toLocaleString('ru-RU')}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2500)}
+function current(){return rockets.find(r=>r.id===state.selected)||rockets[0]}
+
+// ════════════════════════════════════════
+// СТАВКА
+// ════════════════════════════════════════
+function getBet(){return Math.max(10,Math.min(99999,parseInt($('betAmount').value)||100))}
+window.setBet=function(v){
+  if(v==='max')$('betAmount').value=Math.min(99999,state.balance);
+  else $('betAmount').value=v;
+  updateBetRisk();
+};
+function updateBetRisk(){
+  const bet=getBet(),bal=Math.max(1,state.balance);
+  const pct=bet/bal;
+  const lbl=$('betRiskLabel');
+  if(pct<0.05){lbl.textContent='НИЗКИЙ РИСК';lbl.className='bet-risk low'}
+  else if(pct<0.2){lbl.textContent='СРЕДНИЙ РИСК';lbl.className='bet-risk mid'}
+  else if(pct<0.5){lbl.textContent='ВЫСОКИЙ РИСК';lbl.className='bet-risk high'}
+  else{lbl.textContent='ЭКСТРИМ!';lbl.className='bet-risk max'}
+}
+// Коэффициент сокращения длины полёта от ставки
+// Чем выше ставка относительно баланса — тем короче полёт
+function betPenaltyFactor(){
+  const bet=getBet(),bal=Math.max(1,state.balance);
+  const pct=Math.min(1,bet/bal);
+  // от 1.0 (ставка 0) до 0.08 (ставка = весь баланс)
+  return Math.max(0.08,1-pct*0.92);
+}
+
+// ════════════════════════════════════════
+// АПГРЕЙДЫ ПОЛЁТА
+// ════════════════════════════════════════
+const UPGRADES=[
+  {
+    id:'engine',
+    name:'Форсаж двигателя',
+    emoji:'🔥',
+    color:'#ff7044',
+    desc:'Мощные дюзы удерживают ракету дольше. Каждый уровень увеличивает длительность полёта.',
+    maxLevel:5,
+    bonusPerLevel:15,  // % к длительности за уровень
+    costs:[500,1200,2500,5000,10000],
+    unit:'%'
+  },
+  {
+    id:'fuel',
+    name:'Топливный бак XL',
+    emoji:'⛽',
+    color:'#3de8a0',
+    desc:'Расширенные баки позволяют брать больше топлива. Дополнительный запас на случай долгого полёта.',
+    maxLevel:5,
+    bonusPerLevel:20,
+    costs:[800,1800,3500,7000,14000],
+    unit:'%'
+  },
+  {
+    id:'shield',
+    name:'Термозащита',
+    emoji:'🛡️',
+    color:'#62caff',
+    desc:'Щит защищает корпус от перегрева при высоких скоростях. Уменьшает риск раннего завершения.',
+    maxLevel:5,
+    bonusPerLevel:12,
+    costs:[600,1500,3000,6000,12000],
+    unit:'%'
+  },
+  {
+    id:'nav',
+    name:'Автопилот ИИ',
+    emoji:'🤖',
+    color:'#b36bff',
+    desc:'Нейронный автопилот оптимизирует траекторию и удерживает ракету на оптимальном курсе.',
+    maxLevel:4,
+    bonusPerLevel:18,
+    costs:[1500,4000,9000,20000],
+    unit:'%'
+  },
+  {
+    id:'coolant',
+    name:'Система охлаждения',
+    emoji:'❄️',
+    color:'#a8f0ff',
+    desc:'Криогенный охладитель снижает температуру двигателя. Позволяет лететь значительно дольше.',
+    maxLevel:4,
+    bonusPerLevel:25,
+    costs:[2000,5500,12000,25000],
+    unit:'%'
+  },
+  {
+    id:'antenna',
+    name:'Квантовая антенна',
+    emoji:'📡',
+    color:'#ffd45a',
+    desc:'Дальняя связь с ЦУП позволяет корректировать полёт в реальном времени и продлевать миссию.',
+    maxLevel:3,
+    bonusPerLevel:30,
+    costs:[4000,10000,22000],
+    unit:'%'
+  },
+];
+
+function getUpgradeLevel(id){return Math.min(UPGRADES.find(u=>u.id===id)?.maxLevel||0, state.upgrades[id]||0)}
+
+// Суммарный бонус к длительности полёта в % (например 85 = +85%)
+function totalUpgradeBonus(){
+  return UPGRADES.reduce((sum,u)=>{
+    const lvl=getUpgradeLevel(u.id);
+    return sum+lvl*u.bonusPerLevel;
+  },0);
+}
+
+// Множитель к базовой длительности (1.0 + бонус/100)
+function upgradeFlightMultiplier(){
+  return 1+totalUpgradeBonus()/100;
+}
+
+// Сколько всего уровней куплено
+function totalUpgradeLevels(){
+  return UPGRADES.reduce((s,u)=>s+getUpgradeLevel(u.id),0);
+}
+function maxPossibleLevels(){
+  return UPGRADES.reduce((s,u)=>s+u.maxLevel,0);
+}
+
+function upgradeTierIcon(){
+  const lvls=totalUpgradeLevels();
+  if(lvls===0)return'🔧';
+  if(lvls<4)return'⚙️';
+  if(lvls<9)return'🔩';
+  if(lvls<16)return'🚀';
+  if(lvls<22)return'⚡';
+  return'🌌';
+}
+
+function renderUpgrades(){
+  const grid=$('upgradesGrid');
+  grid.innerHTML=UPGRADES.map(u=>{
+    const lvl=getUpgradeLevel(u.id);
+    const maxed=lvl>=u.maxLevel;
+    const nextCost=maxed?0:u.costs[lvl];
+    const canAfford=!maxed&&state.balance>=nextCost;
+    const totalBonus=lvl*u.bonusPerLevel;
+
+    const pips=Array.from({length:u.maxLevel},(_,i)=>
+      `<div class="upg-pip${i<lvl?' filled':''}"></div>`
+    ).join('');
+
+    return `<article class="panel upgrade-card${maxed?' maxed':''}" style="--upg-color:${u.color}">
+      <div class="upgrade-icon">${u.emoji}</div>
+      <h3>${u.name}</h3>
+      <div class="upg-desc">${u.desc}</div>
+      <div class="upg-levels">${pips}</div>
+      <div class="upg-footer">
+        <div>
+          <div class="upg-stat">+${totalBonus}% к полёту${lvl>0?' (ур. '+lvl+')':''}</div>
+          ${!maxed?`<div style="font-size:9px;color:var(--muted);margin-top:2px">След. ур.: +${u.bonusPerLevel}%</div>`:''}
+        </div>
+        ${maxed
+          ?`<span class="upg-maxed">✓ МАКС</span>`
+          :`<button class="btn${canAfford?' primary':''}" data-upgrade="${u.id}"
+              ${canAfford?'':'disabled'}
+              style="font-size:11px">
+              ${canAfford?'⬆ Улучшить':'🪙 '+fmt(nextCost)}
+            </button>`
+        }
+      </div>
+    </article>`;
+  }).join('');
+
+  grid.querySelectorAll('[data-upgrade]').forEach(btn=>{
+    btn.onclick=()=>buyUpgrade(btn.dataset.upgrade);
+  });
+
+  // Update summary panel
+  const bonus=totalUpgradeBonus();
+  const lvls=totalUpgradeLevels();
+  const maxLvls=maxPossibleLevels();
+  $('totalUpgradeBonus').textContent='+'+(bonus)+'%';
+  $('upgradeProgressBar').style.width=(lvls/maxLvls*100)+'%';
+  $('upgradeProgressLabel').textContent=lvls+' / '+maxLvls+' уровней';
+  $('upgradeTierIcon').textContent=upgradeTierIcon();
+  $('upgradesBalance').textContent=fmt(state.balance);
+}
+
+function buyUpgrade(id){
+  const u=UPGRADES.find(x=>x.id===id);if(!u)return;
+  const lvl=getUpgradeLevel(id);
+  if(lvl>=u.maxLevel){toast('Максимальный уровень!');return}
+  const cost=u.costs[lvl];
+  if(state.balance<cost){toast('Недостаточно XP');return}
+  state.balance-=cost;
+  state.upgrades[id]=(state.upgrades[id]||0)+1;
+  save();update();renderUpgrades();playSound('buy');
+  toast('⬆ '+u.name+' → ур. '+(lvl+1)+' · +'+u.bonusPerLevel+'% к полёту');
+  // mini particle burst
+  bigBurst(u.color);
+}
+
+function rarityClass(tier){
+  return({common:'tier-common',uncommon:'tier-uncommon',silver:'tier-silver',
+    gold:'tier-gold',rainbow:'tier-rainbow',cosmic:'tier-cosmic',
+    galactic:'tier-galactic',quasi:'tier-quasi'})[tier]||'tier-common';
+}
+function rarityColor(tier){
+  return({common:'#6a90b8',uncommon:'#40b870',silver:'#90b0d8',
+    gold:'#d8980a',rainbow:'#b050d0',cosmic:'#9050e0',
+    galactic:'#c040c0',quasi:'#cc1030'})[tier]||'#6a90b8';
+}
+
+function update(){
+  const r=current();
+  if($('soundBtn'))$('soundBtn').textContent=state.soundOn===false?'🔇 ЗВУК ВЫКЛ':'🔊 ЗВУК ВКЛ';
+  $('balance').textContent=fmt(state.balance);
+  $('shopBalance').textContent=fmt(state.balance);
+  if($('upgradesBalance'))$('upgradesBalance').textContent=fmt(state.balance);
+  $('homeRocket').textContent=r.emoji;
+  $('homeRocket').className='rocket-big rocket-icon tier-'+r.tier;
+  $('homeRocketName').textContent=r.name;
+  $('homeRarity').textContent=r.rarity.toUpperCase()+' РЕДКОСТЬ';
+  $('homeRarity').className='rarity-label '+rarityClass(r.tier);
+  const sig=$('quasiSig');
+  if(r.tier==='quasi'&&state.quasiSignature){sig.textContent='«'+state.quasiSignature+'»';sig.style.display='block'}else sig.style.display='none';
+  $('speedStat').textContent='+'+r.buff.speed+'%';
+  $('shieldStat').textContent='+'+r.buff.shield+'%';
+  $('luckStat').textContent='+'+r.buff.luck+'%';
+  $('moneyStat').textContent='+'+r.moneyBuff+'%';
+  $('welcome').textContent='Привет, '+(state.name||'пилот')+'!';
+  $('themeName').textContent=themes.find(t=>t.id===state.theme)?.label||'Космос';
+  $('flightProgress').textContent=Math.min(state.flights,3)+'/3';
+  $('flightBar').style.width=Math.min(100,state.flights/3*100)+'%';
+  $('collectionCount').textContent='Открыто '+state.owned.length+' из '+rockets.length;
+  $('profileFlights').textContent=state.flights;
+  $('profileRecord').textContent=state.record.toFixed(2)+'x';
+  $('profileOwned').textContent=state.owned.length+'/'+rockets.length;
+  if($('profileQuasiSignature')){const ps=$('profileQuasiSignature');if(state.quasiSignature){ps.textContent='✍ Подпись: «'+state.quasiSignature+'»';ps.style.display='block'}else{ps.textContent='';ps.style.display='none'}}
+  if($('upgradeBonusVal'))$('upgradeBonusVal').textContent='+'+totalUpgradeBonus()+'%';
+  $('showcaseName').textContent=state.name||'Пилот';
+  $('showcaseRocket').textContent=r.emoji;
+  $('showcaseRocket').className='ship rocket-icon tier-'+r.tier;
+  $('showcaseRocketName').textContent=r.name;
+  $('showcaseRarity').textContent=r.rarity.toUpperCase();
+  $('showcaseRarity').className='rarity-label '+rarityClass(r.tier);
+  $('pilotName').value=state.name||'';
+  document.body.dataset.theme=state.theme;
+  if(state.avatar){
+    $('miniAvatar').src=state.avatar;$('miniAvatar').style.display='block';
+    $('avatarFallback').style.display='none';
+    $('avatarLarge').innerHTML='';
+    const img=document.createElement('img');img.src=state.avatar;
+    img.style='width:100%;height:100%;object-fit:cover';
+    $('avatarLarge').append(img);
+  }else{
+    $('miniAvatar').style.display='none';$('avatarFallback').style.display='grid';
+    $('avatarLarge').textContent='👤';
+  }
+}
+
+function rarityTag(r){
+  return `<span class="tag ${rarityClass(r.tier)}">${r.rarity.toUpperCase()}</span>`;
+}
+
+function card(r,mode){
+  const isOwned=owned().has(r.id),price=prices[r.id]||0;
+  const col=rarityColor(r.tier);
+  return `<article class="panel rocket-card" style="--rarity-color:${col}">
+    <div class="art"><span class="rocket-icon tier-${r.tier}">${r.emoji}</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:8px">
+      ${rarityTag(r)}
+      ${isOwned?'<span class="tag owned-tag">✓ ЕСТЬ</span>':''}
+    </div>
+    <h3>${r.name}</h3>
+    <p>${r.desc}<br><span style="opacity:.7">⚡${r.buff.speed}% · 🛡️${r.buff.shield}% · ✨${r.buff.luck}% · 💰+${r.moneyBuff}%</span></p>
+    <div class="cardbottom">
+      ${isOwned
+        ?`<button class="btn" data-select="${r.id}" style="font-size:12px">${state.selected===r.id?'✓ Выбрана':'Выбрать'}</button>
+           ${r.tier==='quasi'?`<button class="btn" data-signature="${r.id}" style="font-size:11px">✍ Подпись</button>`:''}`
+        :mode==='paid'
+          ?`<span class="price">🪙 ${fmt(price)}</span><button class="btn primary" data-buy="${r.id}" style="font-size:12px">Купить</button>`
+          :paidIds.includes(r.id)
+          ?`<button class="btn" data-shop="${r.id}" style="font-size:11px">🛒 Купить или выбить из дропа</button>`
+          :`<span class="muted" style="font-size:10px">Найти в дропе</span>`
+      }
+    </div>
+  </article>`;
+}
+
+function renderPaid(){$('paidGrid').innerHTML=paidIds.map(id=>card(rockets.find(r=>r.id===id),'paid')).join('')}
+
+function renderCollection(filter='all'){
+  $('collectionGrid').innerHTML=rockets
+    .filter(r=>filter==='all'||(filter==='owned'?owned().has(r.id):!owned().has(r.id)))
+    .map(r=>card(r,'collection')).join('');
+  $('collectionGrid').querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>selectRocket(b.dataset.select));
+  $('collectionGrid').querySelectorAll('[data-shop]').forEach(b=>b.onclick=()=>navigate('shop'));
+  $('collectionGrid').querySelectorAll('[data-signature]').forEach(b=>b.onclick=()=>{
+    const v=prompt('Твоя подпись для Bloodmoon X:',state.quasiSignature||'');
+    if(v!==null){state.quasiSignature=v.slice(0,80);save();renderCollection(filter);update();toast('Подпись сохранена')}
+  });
+}
+
+function renderShowcase(){
+  $('showcaseGrid').innerHTML=state.owned.slice(0,6).map(id=>{
+    const r=rockets.find(x=>x.id===id);
+    return `<div class="panel" style="padding:12px;text-align:center">
+      <div style="font-size:28px"><span class="rocket-icon tier-${r.tier}">${r.emoji}</span></div>
+      <b style="font-size:10px;display:block;margin-top:4px">${r.name}</b>
+    </div>`;
+  }).join('');
+}
+
+function renderThemes(){
+  $('themeButtons').innerHTML=themes.map(t=>`
+    <button class="theme-btn${state.theme===t.id?' active':''}" data-theme="${t.id}">
+      <div class="dot" style="background:${t.dot}"></div>
+      <span>${t.emoji} ${t.label}</span>
+      ${t.req?`<span class="lock">🔒 ${t.req}x</span>`:''}
+    </button>
+  `).join('');
+  $('themeButtons').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const t=themes.find(x=>x.id===b.dataset.theme);
+    if(state.record<t.req){toast('Нужен рекорд '+t.req+'x');return}
+    state.theme=t.id;save();update();renderThemes();toast('Тема: '+t.label);
+  });
+}
+
+function selectRocket(id){
+  if(!owned().has(id))return;
+  state.selected=id;save();update();playSound('click');
+  renderCollection(document.querySelector('#filters button.active')?.dataset.filter||'all');
+  renderShowcase();toast('Выбрана ракета '+current().name);
+}
+
+function navigate(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+  if(page==='collection')renderCollection();
+  if(page==='profile')renderShowcase();
+  if(page==='upgrades')renderUpgrades();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>navigate(b.dataset.page));
+document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>navigate(b.dataset.goto));
+$('avatarFallback').onclick=$('miniAvatar').onclick=()=>navigate('profile');
+document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('active',x===b));
+  renderCollection(b.dataset.filter);
+});
+
+$('saveProfile').onclick=()=>{state.name=$('pilotName').value.trim().slice(0,20)||'Пилот';save();update();toast('Профиль сохранён')};
+$('avatarFile').onchange=e=>{
+  const file=e.target.files[0];if(!file)return;
+  if(!file.type.startsWith('image/')){toast('Выбери изображение');return}
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const img=new Image();img.onload=()=>{
+      const c=document.createElement('canvas'),s=Math.min(1,420/Math.max(img.width,img.height));
+      c.width=img.width*s;c.height=img.height*s;
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      state.avatar=c.toDataURL('image/jpeg',.78);save();update();toast('Аватар установлен');
+    };img.src=reader.result;
+  };reader.readAsDataURL(file);
+};
+
+$('paidGrid').onclick=e=>{
+  const b=e.target.closest('[data-buy]');if(!b)return;
+  const id=b.dataset.buy,r=rockets.find(x=>x.id===id),price=prices[id];
+  if(owned().has(id)){selectRocket(id);return}
+  if(state.balance<price){toast('Недостаточно XP');return}
+  state.balance-=price;state.owned.push(id);state.selected=id;
+  save();update();renderPaid();renderCollection();renderShowcase();
+  playSound('buy');toast('Куплена: '+r.name+'!');
+};
+
+// ════════════════════════════════════════
+// ДРОП — новые вероятности (нет rare/epic)
+// ════════════════════════════════════════
+function drop(force=false){
+  if(!force&&!state.dropReady){toast('Сначала заверши полёт');return}
+  // Все ракеты, кроме стартовой Nova, доступны для выпадения из дропа.
+  const rocketPool=rockets.filter(r=>r.id!=='nova'&&!owned().has(r.id));
+  if(!rocketPool.length){toast('Все ракеты собраны!');return}
+  if(!force)state.dropReady=false;
+  const roll=Math.random();
+  let tier=roll<.0008?'quasi'
+    :roll<.42?'uncommon'
+    :roll<.72?'silver'
+    :roll<.90?'gold'
+    :roll<.97?'rainbow'
+    :roll<.995?'cosmic'
+    :'galactic';
+  let pool=rocketPool.filter(x=>x.tier===tier);
+  if(!pool.length)pool=rocketPool;
+  if(!pool.length)return;
+  const prize=pool[Math.floor(Math.random()*pool.length)];
+  state.owned.push(prize.id);state.selected=prize.id;
+  if(prize.tier==='quasi'){
+    const sig=prompt('Квазиредкая ракета! Придумай подпись:','Покоритель сингулярности');
+    if(sig!==null)state.quasiSignature=sig.slice(0,80);
+  }
+  save();update();renderCollection();renderShowcase();playSound(prize.tier==='quasi'||prize.tier==='galactic'?'rare':'drop');showDrop(prize);
+}
+
+function showDrop(r){
+  const gal=r.tier==='galactic';
+  $('dropBox').className='panel dropbox'+(gal?' galactic':'');
+  $('dropEmoji').textContent=r.emoji;
+  $('dropEmoji').className='prize rocket-icon tier-'+r.tier;
+  $('dropName').textContent=r.name;
+  let desc=r.desc+' Баффы: ⚡'+r.buff.speed+'% · 🛡️'+r.buff.shield+'% · ✨'+r.buff.luck+'% · 💰+'+r.moneyBuff+'% к деньгам.';
+  if(r.tier==='quasi')desc+=' Подпись: «'+(state.quasiSignature||'—')+'».';
+  $('dropDesc').textContent=desc;
+  $('dropRarity').textContent=r.rarity.toUpperCase();
+  $('dropRarity').className='rarity-label '+rarityClass(r.tier);
+  $('dropModal').classList.add('show');
+  if(r.tier==='quasi'){$('dropModal').classList.remove('show');startSingularityAnimation();return}
+  if(gal){document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),1000);bigBurst('#f0aaff')}
+  else if(r.tier==='cosmic'){bigBurst('#c4a4ff')}
+  else if(r.tier==='rainbow'){rainbowBurst()}
+  else if(r.tier==='gold'){bigBurst('#ffd45a')}
+  else if(r.tier==='silver'){bigBurst('#b8c8e8')}
+}
+
+function bigBurst(color='#fff'){
+  for(let i=0;i<80;i++){
+    const el=document.createElement('i');
+    el.textContent=['✦','✧','★','✺'][i%4];
+    el.style.cssText=`position:fixed;z-index:35;left:${Math.random()*100}vw;top:${Math.random()*100}vh;color:${color};font-size:${10+Math.random()*22}px;pointer-events:none;animation:float ${.8+Math.random()*1.6}s ease-out forwards`;
+    document.body.append(el);setTimeout(()=>el.remove(),2200);
+  }
+}
+function rainbowBurst(){
+  const colors=['#ff4b4b','#ffb84b','#f9f35a','#4ee78c','#56caff','#b36bff'];
+  for(let i=0;i<90;i++){
+    const el=document.createElement('i');
+    el.textContent=['✦','★','✺','●'][i%4];
+    el.style.cssText=`position:fixed;z-index:35;left:${Math.random()*100}vw;top:${Math.random()*100}vh;color:${colors[i%colors.length]};font-size:${10+Math.random()*24}px;pointer-events:none;animation:float ${.8+Math.random()*1.8}s ease-out forwards`;
+    document.body.append(el);setTimeout(()=>el.remove(),2400);
+  }
+}
+
+$('dropBtn').onclick=()=>drop(false);
+$('closeDrop').onclick=()=>$('dropModal').classList.remove('show');
+$('dropModal').onclick=e=>{if(e.target===$('dropModal'))$('dropModal').classList.remove('show')};
+
+// ════════════════════════════════════════
+// ПОЛЁТ
+// ════════════════════════════════════════
+let flightActive=false,flightFrame=0,flightStart=0,flightMultiplier=1,flightCrashAt=0,flightDurationSeconds=0;
+let autoStopEnabled=false;
+$('autoStopBtn').onclick=()=>{
+  autoStopEnabled=!autoStopEnabled;
+  $('autoStopBtn').textContent=autoStopEnabled?'ON':'OFF';
+  $('autoStopBtn').classList.toggle('autobet-on',autoStopEnabled);
+};
+$('manualStopBtn').onclick=()=>{if(flightActive)finishFlight(false)};
+
+const flightCanvas=$('flightCanvas'),fctx=flightCanvas.getContext('2d');
+function generateFlightDuration(){const min=5,max=1e6,alpha=1.5,u=Math.random();return min/Math.pow(1-u*(1-Math.pow(min/max,alpha)),1/alpha)}
+function resizeFlight(){const r=flightCanvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);flightCanvas.width=Math.max(1,r.width*d);flightCanvas.height=Math.max(1,r.height*d);fctx.setTransform(d,0,0,d,0,0);drawFlight(0)}
+function drawFlight(progress){
+  const w=flightCanvas.clientWidth,h=flightCanvas.clientHeight;if(!w||!h)return;
+  fctx.clearRect(0,0,w,h);
+  fctx.strokeStyle='#ffffff0d';fctx.lineWidth=1;
+  for(let x=0;x<w;x+=48){fctx.beginPath();fctx.moveTo(x,0);fctx.lineTo(x,h);fctx.stroke()}
+  for(let y=0;y<h;y+=42){fctx.beginPath();fctx.moveTo(0,y);fctx.lineTo(w,y);fctx.stroke()}
+  fctx.beginPath();fctx.moveTo(18,h-23);
+  for(let i=1;i<=70;i++){const t=i/70*Math.min(1,Math.max(.02,progress));const x=18+(w*.88)*t;const y=h-23-(h*.76)*(t*t*.78+t*.22);fctx.lineTo(x,y)}
+  const grad=fctx.createLinearGradient(0,h,w*.88,0);
+  grad.addColorStop(0,'#8b6fff');grad.addColorStop(1,'#00e5ff');
+  fctx.strokeStyle=grad;fctx.lineWidth=3;fctx.shadowColor='#9b76ff';fctx.shadowBlur=14;fctx.stroke();fctx.shadowBlur=0;
+  if(progress>0){
+    const px=18+(w*.88)*Math.min(1,progress);
+    const py=h-23-(h*.76)*(Math.min(1,progress)**2*.78+Math.min(1,progress)*.22);
+    fctx.beginPath();fctx.arc(px,py,5,0,Math.PI*2);
+    fctx.fillStyle='#ffe28a';fctx.shadowColor='#ffd45a';fctx.shadowBlur=16;fctx.fill();fctx.shadowBlur=0;
+  }
+}
+function setFlightProgress(p){
+  const w=flightCanvas.clientWidth,h=flightCanvas.clientHeight;
+  const x=18+w*.88*Math.min(1,p),y=h-23-h*.76*(Math.pow(Math.min(1,p),2)*.78+Math.min(1,p)*.22);
+  $('homeRocket').style.left=Math.max(4,Math.min(88,(x/w*100)-5))+'%';
+  $('homeRocket').style.bottom=Math.max(4,Math.min(75,((h-y)/h*100)-5))+'%';
+  drawFlight(p);
+}
+function finishFlight(crashed){
+  flightActive=false;$('flightStage').classList.remove('running');
+  $('flyBtn').disabled=false;$('manualStopBtn').disabled=true;
+  $('homeRocket').style.left='8%';$('homeRocket').style.bottom='8%';
+  if(crashed){
+    playSound('crash');
+    $('flightStatus').textContent='ПОЛЁТ ЗАВЕРШЁН · РАКЕТА ВЕРНУЛАСЬ В АНГАР';
+    $('flightMultiplier').style.color='#ff7777';
+    toast('Крушение! Ставка '+fmt(getBet())+' XP сгорела · '+flightMultiplier.toFixed(2)+'x');
+  }else{
+    playSound('win');
+    $('flightStatus').textContent='ОСТАНОВЛЕНО · '+flightMultiplier.toFixed(2)+'x';
+  }
+  state.flights++;state.record=Math.max(state.record,flightMultiplier);
+  const bet=getBet();
+  const moneyBonus=current().moneyBuff||0;
+  const baseReward=Math.max(10,Math.floor(bet*flightMultiplier));
+  const reward=crashed?0:Math.floor(baseReward*(1+moneyBonus/100));
+  if(!crashed)state.balance+=reward;
+  state.dropReady=true;
+  if(!crashed){
+    if(state.flights>=3&&!state.completed){state.completed=true;state.balance+=150;toast('Задание выполнено! +150 XP · Выиграл '+fmt(reward)+' XP')}
+    else toast('Выиграл: +'+fmt(reward)+' XP · Дроп разблокирован');
+  }
+  save();update();$('flyBtn').textContent='🚀 ЗАПУСТИТЬ СНОВА';drawFlight(0);
+}
+function flightLoop(now){
+  if(!flightActive)return;
+  const elapsed=(now-flightStart)/1000;
+  flightMultiplier=1+Math.pow(elapsed,1.22)*.42;
+  $('flightMultiplier').textContent=flightMultiplier.toFixed(2)+'x';
+  $('flightStatus').textContent='РАКЕТА В ПОЛЁТЕ · '+elapsed.toFixed(1)+' СЕК';
+  $('flightMultiplier').style.color=flightMultiplier>=10?'#ffd45a':'#7ce6ff';
+  const progress=Math.min(.985,Math.log1p(elapsed)/Math.log1p(flightDurationSeconds));
+  setFlightProgress(progress);
+  if(autoStopEnabled){const target=parseFloat($('betMulti').value)||2;if(flightMultiplier>=target){finishFlight(false);return}}
+  if(now>=flightCrashAt){finishFlight(true);return}
+  flightFrame=requestAnimationFrame(flightLoop);
+}
+function formatDuration(s){
+  if(s<60)return s.toFixed(1)+' сек';
+  if(s<3600)return Math.floor(s/60)+'м '+Math.floor(s%60)+'с';
+  return Math.floor(s/3600)+'ч '+Math.floor(s%3600/60)+'м';
+}
+function launchFlight(){
+  if(flightActive)return;
+  const bet=getBet();
+  if(bet>state.balance){toast('Недостаточно XP для ставки!');return}
+  state.balance-=bet;save();update();
+  updateBetRisk();
+  flightActive=true;flightStart=performance.now();flightMultiplier=1;playSound('launch');
+  const baseDur=generateFlightDuration();
+  flightDurationSeconds=baseDur*betPenaltyFactor()*upgradeFlightMultiplier();
+  flightCrashAt=flightStart+flightDurationSeconds*1000;
+  $('flyBtn').disabled=true;$('flyBtn').textContent='🚀 РАКЕТА В ПОЛЁТЕ…';$('manualStopBtn').disabled=false;
+  $('flightStage').classList.add('running');$('flightMultiplier').style.color='#7ce6ff';
+  $('flightStatus').textContent='ЗАПУСК ДВИГАТЕЛЕЙ…';setFlightProgress(.01);
+  flightFrame=requestAnimationFrame(flightLoop);
+}
+$('flyBtn').onclick=launchFlight;
+window.addEventListener('resize',resizeFlight);setTimeout(resizeFlight,0);
+$('betAmount').addEventListener('input',updateBetRisk);
+updateBetRisk();
+
+$('soundBtn').onclick=()=>{
+  state.soundOn=state.soundOn===false;
+  $('soundBtn').textContent=state.soundOn?'🔊 ЗВУК ВКЛ':'🔇 ЗВУК ВЫКЛ';
+  save();
+  if(state.soundOn)playSound('click');
+};
+
+// ════════════════════════════════════════
+// АДМИН
+// ════════════════════════════════════════
+function populateAdminRocketSelect(){
+  const sel=$('adminGiveRocket');
+  sel.innerHTML=rockets.map(r=>{
+    const have=owned().has(r.id)?'✓ ':'';
+    return `<option value="${r.id}">${have}${r.emoji} ${r.name} [${r.rarity}]</option>`;
+  }).join('');
+}
+$('adminBtn').onclick=()=>{
+  $('adminPanel').classList.add('show');
+  $('adminLogin').style.display='block';
+  $('adminTools').style.display='none';
+  $('adminPass').value='';
+};
+$('adminEnter').onclick=()=>{
+  if($('adminPass').value==='11223344556677'){
+    $('adminLogin').style.display='none';
+    $('adminTools').style.display='block';
+    $('adminBalance').textContent=fmt(state.balance);
+    populateAdminRocketSelect();
+  }else toast('Неверный пароль');
+};
+$('adminAddXp').onclick=()=>{const n=Math.max(0,Math.floor(Number($('adminXp').value)||0));state.balance+=n;save();update();$('adminBalance').textContent=fmt(state.balance);toast('Начислено '+fmt(n)+' XP')};
+$('adminGiveRocketBtn').onclick=()=>{
+  const id=$('adminGiveRocket').value;
+  const r=rockets.find(x=>x.id===id);if(!r)return;
+  if(owned().has(id)){toast('Ракета уже есть в коллекции');return}
+  if(r.tier==='quasi'){
+    const sig=prompt('Квазиредкая ракета! Придумай подпись:','Покоритель сингулярности');
+    if(sig!==null)state.quasiSignature=sig.slice(0,80);
+  }
+  state.owned.push(id);state.selected=id;
+  save();update();renderCollection();renderShowcase();populateAdminRocketSelect();
+  $('adminPanel').classList.remove('show');
+  if(r.tier==='quasi'){startSingularityAnimation();}
+  else showDrop({...r});
+  toast('Выдана ракета: '+r.name);
+};
+$('adminPlayAnim').onclick=()=>{const tier=$('adminAnim').value;const sample=rockets.find(r=>r.tier===tier)||rockets[0];$('adminPanel').classList.remove('show');showDrop({...sample,id:'preview-'+sample.id})};
+$('adminUnlock').onclick=()=>{state.owned=rockets.map(r=>r.id);state.selected='bloodmoon';save();update();renderPaid();renderCollection();renderShowcase();populateAdminRocketSelect();toast('Все ракеты открыты')};
+$('adminDismiss').onclick=$('adminClose').onclick=()=>$('adminPanel').classList.remove('show');
+
+// ════════════════════════════════════════
+// СИНГУЛЯРНОСТЬ
+// ════════════════════════════════════════
+function startSingularityAnimation(){
+  playSound('singularity');
+  document.body.style.overflow='hidden';
+  const screen=$('singularityScreen');
+  screen.classList.add('show');
+  $('singularityMessage').textContent='СИНГУЛЯРНОСТЬ ПОГЛОЩАЕТ СИМУЛЯЦИЮ…';
+
+  const targets=[...document.querySelectorAll(
+    'header,nav,main,#toast,.balance-pill,.brand,.logo,nav button,'+
+    '.hangar-content,.flight-stage,.bet-controls,.home-actions,'+
+    '.sidebox,.pagehead,.rocket-name,.rarity-label,.stats,.stat,.eyebrow'
+  )].filter(el=>{
+    const r=el.getBoundingClientRect();
+    return r.width>0&&r.height>0&&el.closest('#singularityScreen')==null;
+  });
+
+  const cx=window.innerWidth/2,cy=window.innerHeight/2;
+  const fragments=[];
+  targets.forEach(el=>{
+    const r=el.getBoundingClientRect();
+    const frag=document.createElement('div');
+    frag.className='sing-fragment';
+    frag.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;overflow:hidden`;
+    const clone=el.cloneNode(true);
+    clone.style.cssText=`position:absolute;top:0;left:0;width:${r.width}px;height:${r.height}px;overflow:hidden;pointer-events:none;transform:none;margin:0`;
+    frag.appendChild(clone);document.body.appendChild(frag);
+    el._singVis=el.style.visibility;el.style.visibility='hidden';
+    const dx=cx-(r.left+r.width/2),dy=cy-(r.top+r.height/2);
+    fragments.push({el:frag,ox:r.left,oy:r.top,dx,dy,origEl:el,angle:(Math.random()-.5)*360});
+  });
+
+  const duration=4400,shakeStart=1900;
+  let startT=null;
+  function animFrame(t){
+    if(!startT)startT=t;
+    const elapsed=t-startT,p=Math.min(1,elapsed/duration);
+    if(elapsed>shakeStart){
+      const sp=(elapsed-shakeStart)/(duration-shakeStart);
+      const amp=sp*sp*46;
+      screen.style.transform=`translate(${(Math.random()-.5)*2*amp}px,${(Math.random()-.5)*2*amp}px)`;
+    }
+    fragments.forEach(f=>{
+      const sp=Math.pow(p,1.65);
+      const nx=f.ox+f.dx*sp,ny=f.oy+f.dy*sp;
+      const scale=Math.max(.01,1-sp*.98),opacity=Math.max(0,1-sp*1.1);
+      const spin=f.angle*sp*2;
+      f.el.style.transform=`translate(${nx-f.ox}px,${ny-f.oy}px) scale(${scale}) rotate(${spin}deg)`;
+      f.el.style.opacity=opacity;
+      if(sp>.55){const rp=(sp-.55)/.45;f.el.style.filter=`hue-rotate(${rp*-70}deg) brightness(${1+rp*2.5}) saturate(${1+rp*4})`}
+    });
+    if(p<1)requestAnimationFrame(animFrame);
+    else doWhiteFlash(fragments);
+  }
+  requestAnimationFrame(animFrame);
+}
+
+function doWhiteFlash(fragments){
+  const wo=$('singWhiteout'),screen=$('singularityScreen');
+  screen.style.transform='';
+  let blink=0;
+  function flash(){
+    blink++;wo.style.opacity=blink%2===0?'0':'1';
+    if(blink<7)setTimeout(flash,70);
+    else{
+      wo.style.transition='opacity .3s';wo.style.opacity='1';
+      setTimeout(()=>{
+        fragments.forEach(f=>{f.el.remove();if(f.origEl)f.origEl.style.visibility=f.origEl._singVis||''});
+        screen.classList.remove('show');screen.style.transform='';
+        doEject();
+        setTimeout(()=>{wo.style.transition='opacity .7s';wo.style.opacity='0';document.body.style.overflow=''},350);
+      },400);
+    }
+  }
+  setTimeout(flash,100);
+}
+
+function doEject(){
+  const cx=window.innerWidth/2,cy=window.innerHeight/2;
+  const ejectArea=$('singEjectArea');
+  const emojis=['🕳️','🌑','✦','★','✺','🚀','⚡','🌀','💥','🔴','🩸'];
+  for(let i=0;i<30;i++){
+    const el=document.createElement('div');
+    el.textContent=emojis[i%emojis.length];
+    const angle=Math.random()*Math.PI*2;
+    const dist=200+Math.random()*Math.max(window.innerWidth,window.innerHeight)*.65;
+    const tx=Math.cos(angle)*dist,ty=Math.sin(angle)*dist;
+    el.style.cssText=`position:absolute;left:${cx}px;top:${cy}px;font-size:${16+Math.random()*34}px;pointer-events:none;opacity:1;transform:translate(-50%,-50%) scale(2.2);transition:transform ${.45+Math.random()*.75}s cubic-bezier(.1,.8,.18,1.5), opacity ${.55+Math.random()*.55}s ease-out`;
+    ejectArea.appendChild(el);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      el.style.transform=`translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(${.3+Math.random()*.9}) rotate(${Math.random()*720}deg)`;
+      el.style.opacity='0';
+    }));
+    setTimeout(()=>el.remove(),1600);
+  }
+  setTimeout(()=>{ejectArea.innerHTML='';$('dropModal').classList.add('show')},950);
+}
+
+// ════════════════════════════════════════
+// ЗВЁЗДНЫЙ ФОН
+// ════════════════════════════════════════
+const canvas=$('homeCanvas'),ctx=canvas.getContext('2d');
+let stars=[];
+function resize(){
+  const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+  canvas.width=r.width*d;canvas.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);
+  stars=Array.from({length:120},()=>({x:Math.random()*r.width,y:Math.random()*r.height,s:Math.random()*1.9+.3,a:Math.random()*.7+.1,sp:Math.random()*800+500}));
+}
+addEventListener('resize',resize);resize();
+function animStars(t){
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  ctx.clearRect(0,0,w,h);
+  stars.forEach(s=>{
+    ctx.globalAlpha=s.a*(.65+.35*Math.sin(t/s.sp+s.x));
+    ctx.fillStyle='#dde8ff';ctx.beginPath();ctx.arc(s.x,s.y,s.s,0,7);ctx.fill();
+  });
+  ctx.globalAlpha=1;requestAnimationFrame(animStars);
+}
+animStars(0);
+
+// ════════════════════════════════════════
+// ИНИТ
+// ════════════════════════════════════════
+update();renderPaid();renderCollection();renderShowcase();renderThemes();renderUpgrades();
+})();
+</script>
+</body>
+</html>
